@@ -84,7 +84,7 @@ De eisen volgen uit de [SLA](SLA.md). Gemeten op een gewone laptop (Windows 11, 
 | Test | Doel |
 |---|---|
 | Momentopname van de AI-uitvoer (5 scenario's leeg-model, 4 bestelscenario's) | Een codewijziging mag de voorspellingen niet ongemerkt veranderen. Na een **bewuste** wijziging: `python -m pytest --nieuwe-snapshot` en de reden in de commit zetten. |
-| Kwaliteitsdrempels | Het model moet beter blijven dan de simpele regel (leeg: 50 vs 81 min; bestelling: 4,7 vs 6,6 kg), dekking marge ≥ 75%, bestelling volstaat ≥ 70%. **Verplichte go/no-go bij elk hertrainen.** |
+| Kwaliteitsdrempels | Het model moet beter blijven dan de simpele regel (leeg: 50 vs 81 min; bestelling: 4,4 vs 6,6 kg), dekking marge ≥ 75%, bestelling volstaat ≥ 70%. **Verplichte go/no-go bij elk hertrainen.** |
 | API-contract | Velden die het dashboard gebruikt blijven bestaan. |
 | Crash uit fase 1 | Na een fout bericht blijven `/api/bakken` en `/api/status` werken (`test_backend_crasht_nooit_op_fout_bericht`). |
 | Bestaande E2E-tests website | 27/27 uit fase 1 (3D-demo), opnieuw draaien na elke wijziging aan `docs/`. |

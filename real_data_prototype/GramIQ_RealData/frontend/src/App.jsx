@@ -138,12 +138,23 @@ function BestelPaneel({ data, onBevestigd }) {
   }
   const rijen = Object.entries(data.bakken || {});
   const totaal = rijen.reduce((s, [, b]) => s + (b.kost || 0), 0);
+  const druk = rijen.some(([, b]) => b.drukke_dag);
+  const badge = (tekst, kleur) => (
+    <span style={{ marginLeft: '10px', padding: '3px 10px', borderRadius: '12px', fontSize: '0.8rem', fontWeight: 600,
+      background: `${kleur}1a`, color: kleur, verticalAlign: 'middle' }}>{tekst}</span>
+  );
   return (
-    <div style={{ marginTop: '30px', backgroundColor: '#fff', padding: '30px', borderRadius: '10px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-      <h2 style={{ margin: '0 0 6px 0', color: '#2c3e50' }}>🚚 Bestelvoorstel {data.datum ? `voor ${data.datum}` : ''}</h2>
+    <div style={{ marginBottom: '30px', backgroundColor: '#fff', padding: '30px', borderRadius: '10px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
+      <h2 style={{ margin: '0 0 6px 0', color: '#2c3e50' }}>
+        🚚 Bestelvoorstel {data.datum ? `voor ${data.datum}` : ''}
+        {badge('🤖 Advies van de AI · jij beslist', '#2980b9')}
+        {druk && badge('📈 Drukke dag', '#d35400')}
+      </h2>
       <p style={{ margin: '0 0 20px 0', color: '#7f8c8d', fontSize: '0.9rem' }}>
         Berekend om 4u 's ochtends met de verkopen tot en met gisteren. Bestelling = hoeveelheid die op
-        {' '}{Math.round((data.kwantiel || 0.8) * 100)}% van de dagen volstaat, plus het normale verlies (bederf).
+        {' '}{Math.round((data.kwantiel || 0.8) * 100)}% van de dagen volstaat
+        {data.kwantiel_druk && ` (op drukke dagen ${Math.round(data.kwantiel_druk * 100)}%: weekend of vlak voor een feestdag)`},
+        plus het normale verlies (bederf). Bijvulbeurten zijn een schatting met marge.
         {' '}<strong>GramIQ bestelt zelf niets:</strong> jij bevestigt of past aan. Wijk je meer dan 10% af, kies dan waarom
         (zo leert GramIQ bv. welke feestdagen het mist).
       </p>
@@ -158,9 +169,10 @@ function BestelPaneel({ data, onBevestigd }) {
                 <th style={{ padding: '8px' }}>Verwachte verkoop</th>
                 <th style={{ padding: '8px' }}>Verlies</th>
                 <th style={{ padding: '8px' }}>Bestellen</th>
-                <th style={{ padding: '8px' }}>Inkoopprijs</th>
                 <th style={{ padding: '8px' }}>Kost</th>
-                <th style={{ padding: '8px', minWidth: '180px' }}>Verkocht tot {data.tijd}</th>
+                <th style={{ padding: '8px', minWidth: '120px' }}>Verkocht tot {data.tijd}</th>
+                <th style={{ padding: '8px' }}>Bijvulbeurten</th>
+                <th style={{ padding: '8px' }}>Volstond gisteren?</th>
                 <th style={{ padding: '8px', minWidth: '230px' }}>Jouw bestelling</th>
               </tr>
             </thead>
@@ -173,8 +185,10 @@ function BestelPaneel({ data, onBevestigd }) {
                     <td style={{ padding: '8px' }}>{b.verwacht_kg} kg</td>
                     <td style={{ padding: '8px' }}>{b.verlies_pct}%</td>
                     <td style={{ padding: '8px', fontWeight: 700, color: '#2980b9' }}>{b.bestel_kg} kg</td>
-                    <td style={{ padding: '8px' }}>{b.inkoopprijs_per_kg != null ? `¥${b.inkoopprijs_per_kg}/kg` : '–'}</td>
-                    <td style={{ padding: '8px' }}>{b.kost != null ? `¥${b.kost.toFixed(2)}` : '–'}</td>
+                    <td style={{ padding: '8px' }}>
+                      {b.kost != null ? `¥${b.kost.toFixed(2)}` : '–'}
+                      {b.inkoopprijs_per_kg != null && <div style={{ fontSize: '0.8rem', color: '#7f8c8d' }}>¥{b.inkoopprijs_per_kg}/kg</div>}
+                    </td>
                     <td style={{ padding: '8px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'flex-end' }}>
                         <div style={{ flex: 1, background: '#ecf0f1', borderRadius: '4px', height: '8px', overflow: 'hidden' }}>
@@ -182,6 +196,17 @@ function BestelPaneel({ data, onBevestigd }) {
                         </div>
                         <span>{b.verkocht_tot_nu_kg} kg</span>
                       </div>
+                    </td>
+                    <td style={{ padding: '8px', whiteSpace: 'nowrap' }}>
+                      {b.bijvulbeurten ? `${b.bijvulbeurten.min}–${b.bijvulbeurten.max} verwacht` : '–'}
+                      <div style={{ fontSize: '0.8rem', color: '#7f8c8d' }}>{b.bijvullingen_tot_nu ?? 0} tot nu</div>
+                    </td>
+                    <td style={{ padding: '8px', whiteSpace: 'nowrap' }}
+                        title={b.gisteren ? `Veilige hoeveelheid ${b.gisteren.veilig_kg} kg, verkocht ${b.gisteren.verkocht_kg} kg (${b.gisteren.datum})` : undefined}>
+                      {!b.gisteren ? '–' : b.gisteren.volstond
+                        ? <span style={{ color: '#27ae60' }}>✅ ja</span>
+                        : <span style={{ color: '#e74c3c' }}>❌ {(b.gisteren.verkocht_kg - b.gisteren.veilig_kg).toFixed(1)} kg tekort</span>}
+                      {b.gisteren && <div style={{ fontSize: '0.8rem', color: '#7f8c8d' }}>verkocht {b.gisteren.verkocht_kg} kg</div>}
                     </td>
                     <td style={{ padding: '8px' }}>
                       <BevestigCel key={`${data.datum}-${id}`} id={id} b={b} redenen={data.redenen} onBevestigd={onBevestigd} />
@@ -192,10 +217,9 @@ function BestelPaneel({ data, onBevestigd }) {
             </tbody>
             <tfoot>
               <tr style={{ textAlign: 'right', color: '#2c3e50' }}>
-                <td colSpan={5} style={{ padding: '8px' }}>Totaal inkoop</td>
+                <td colSpan={4} style={{ padding: '8px' }}>Totaal inkoop</td>
                 <td style={{ padding: '8px', fontWeight: 700 }}>¥{totaal.toFixed(2)}</td>
-                <td />
-                <td />
+                <td colSpan={4} />
               </tr>
             </tfoot>
           </table>
@@ -377,6 +401,8 @@ function App() {
 
       {tab === 'lab' ? <AiLab api={API} /> : tab === 'beheer' ? <Beheer api={API} /> : <>
 
+      <BestelPaneel data={bestelling} onBevestigd={haalBestelling} />
+
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px', marginBottom: '40px' }}>
         {Object.keys(bakken).length === 0 ? (
           <div style={{ padding: '20px', backgroundColor: '#fff', borderRadius: '8px', borderLeft: '5px solid #f39c12' }}>
@@ -411,8 +437,6 @@ function App() {
           </ResponsiveContainer>
         </div>
       </div>
-
-      <BestelPaneel data={bestelling} onBevestigd={haalBestelling} />
 
       <AiKwaliteit data={aiops} />
 

@@ -200,6 +200,7 @@ def dashboard_info(bak_id: str, h: BakHistoriek, ruw: float, timestamp: str) -> 
         "pct_vol": round(100 * g / c["capaciteit_gram"], 1),
         "stuks": int(round(g / c["stuk_gewicht_gram"])),
         "capaciteit_gram": c["capaciteit_gram"],
+        "bijvullingen_vandaag": h.bijvullingen_vandaag,
         "timestamp": timestamp,
     }
 
@@ -508,9 +509,7 @@ def bestelvoorstel(item_code: int, datum: pd.Timestamp) -> dict | None:
     except KeyError:
         return None
     m = BESTEL["model"]
-    X = rij.reset_index()[m["features"]]
-    med = max(float(m["mediaan"].predict(X)[0]), 0.0)
-    q = max(float(m["kwantiel"].predict(X)[0]), med)
+    med, q = (float(x[0]) for x in bestelmodel.voorspel(m, rij.reset_index()[m["features"]], rij.druk.values))
     verlies = float(rij.verlies_pct.iloc[0])
     bestel = float(bestelmodel.bestel_kg(q, verlies))
     prijs = rij.inkoopprijs.iloc[0]
@@ -519,12 +518,26 @@ def bestelvoorstel(item_code: int, datum: pd.Timestamp) -> dict | None:
         "veilig_kg": round(q, 1),
         "verlies_pct": round(verlies, 1),
         "bestel_kg": round(bestel, 1),
+        "drukke_dag": bool(rij.druk.iloc[0]),
         "inkoopprijs_per_kg": None if pd.isna(prijs) else round(float(prijs), 2),
         "kost": None if pd.isna(prijs) else round(bestel * float(prijs), 2),
         "vorige_week_kg": None if pd.isna(rij.lag7.iloc[0]) else round(float(rij.lag7.iloc[0]), 1),
     }
     BESTEL["cache"][sleutel] = r
     return r
+
+
+def bestelling_gisteren(item_code: int, datum: pd.Timestamp) -> dict | None:
+    """Volstond de bestelling van gisteren? Veilige hoeveelheid tegenover de echte verkoop."""
+    sleutel = ("gisteren", item_code, datum)
+    if sleutel not in BESTEL["cache"]:
+        dag = datum - pd.Timedelta(days=1)
+        v = bestelvoorstel(item_code, dag)
+        echt = round(verkocht_kg(item_code, dag.strftime("%Y-%m-%d")), 1)
+        BESTEL["cache"][sleutel] = None if v is None else {
+            "datum": dag.strftime("%Y-%m-%d"), "bestel_kg": v["bestel_kg"], "veilig_kg": v["veilig_kg"],
+            "verkocht_kg": echt, "volstond": bool(v["veilig_kg"] >= echt)}
+    return BESTEL["cache"][sleutel]
 
 
 @app.get("/api/bestelling")
@@ -534,6 +547,7 @@ def get_bestelling():
         return {"beschikbaar": False}
     with lock:
         tijden = [v["timestamp"] for v in laatste_metingen.values()]
+        bijgevuld = {b: v.get("bijvullingen_vandaag", 0) for b, v in laatste_metingen.items()}
     if not tijden:
         return {"beschikbaar": True, "datum": None, "bakken": {}}
     nu = pd.Timestamp(max(tijden))
@@ -550,13 +564,17 @@ def get_bestelling():
         if v is None:
             continue
         b = bevestigd.get(bak_id)
+        lo, hi = bestelmodel.bijvulbeurten(v["verwacht_kg"], v["veilig_kg"], c["capaciteit_gram"] / 1000)
         v = dict(v, product=c["naam"],
                  verkocht_tot_nu_kg=round(float(vandaag.loc[vandaag.item_code == code, "kg"].sum()), 1),
-                 bevestigd=None if b is None else {k: b[k] for k in ("besteld_kg", "reden", "bevestigd_op")})
+                 bevestigd=None if b is None else {k: b[k] for k in ("besteld_kg", "reden", "bevestigd_op")},
+                 bijvulbeurten={"min": lo, "max": hi}, bijvullingen_tot_nu=bijgevuld.get(bak_id, 0),
+                 gisteren=bestelling_gisteren(code, datum))
         bakken[bak_id] = v
     test = BESTEL["rapport"].get("test (jan-jun 2023)", {}).get("alle_producten", {})
     return {"beschikbaar": True, "datum": datum.strftime("%Y-%m-%d"), "tijd": nu.strftime("%H:%M"),
-            "bakken": bakken, "kwantiel": BESTEL["model"]["kwantiel_niveau"], "test": test,
+            "bakken": bakken, "kwantiel": BESTEL["model"]["kwantiel_niveau"],
+            "kwantiel_druk": BESTEL["model"].get("kwantiel_druk_niveau"), "test": test,
             "redenen": REDENEN}
 
 
@@ -841,9 +859,7 @@ def lab_bestelling(product: int = PRODUCTEN["01"]["item_code"],
     feats = BESTEL["features"]
     stuk = feats.loc[(product, slice(dag - pd.Timedelta(days=27), dag)), :]
     m = BESTEL["model"]
-    X = stuk.reset_index()[m["features"]]
-    med = np.clip(m["mediaan"].predict(X), 0, None)
-    q = np.maximum(np.clip(m["kwantiel"].predict(X), 0, None), med)
+    med, q = bestelmodel.voorspel(m, stuk.reset_index()[m["features"]], stuk.druk.values)
     bestel = bestelmodel.bestel_kg(q, stuk.verlies_pct.values)
     reeks = []
     for (_, d), echt, a, b, c in zip(stuk.index, stuk.kg.values, med, q, bestel):

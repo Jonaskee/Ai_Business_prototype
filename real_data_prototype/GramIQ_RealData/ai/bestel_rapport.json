@@ -17,101 +17,136 @@
     "korting_gem7",
     "verkoopprijs_lag1",
     "inkoopprijs",
-    "inkoopprijs_rel28"
+    "inkoopprijs_rel28",
+    "dagen_tot_feestdag",
+    "dagen_sinds_feestdag",
+    "dagen_tot_lentefeest",
+    "dagen_sinds_lentefeest"
   ],
   "kwantiel": 0.8,
+  "kwantiel_druk": 0.9,
   "validatie (jul-dec 2022)": {
     "alle_producten": {
+      "dagen_druk": 1237,
+      "MAE_model_druk_kg": 8.299291142033185,
+      "genoeg_op_drukke_dagen": 0.8447857720291027,
       "dagen": 3683,
-      "MAE_model_kg": 7.063054802262296,
+      "MAE_model_kg": 7.064695289899946,
       "MAE_vorige_week_kg": 9.93756094216671,
       "MAE_gem7_kg": 8.391015929689823,
       "gem_verkoop_kg": 18.86862231876188,
-      "genoeg_met_bestelling": 0.734727124626663,
-      "gem_bestelling_kg": 25.032927057274794
+      "genoeg_met_bestelling": 0.7743687211512355,
+      "gem_bestelling_kg": 26.643465673294138
     },
     "bak 01 Broccoli": {
+      "dagen_druk": 59,
+      "MAE_model_druk_kg": 8.85237095623411,
+      "genoeg_op_drukke_dagen": 0.8983050847457628,
       "dagen": 176,
-      "MAE_model_kg": 8.737988771459142,
+      "MAE_model_kg": 8.953525112183753,
       "MAE_vorige_week_kg": 12.946158617424242,
       "MAE_gem7_kg": 11.100298741883119,
       "gem_verkoop_kg": 32.16624431818182,
-      "genoeg_met_bestelling": 0.7159090909090909,
-      "gem_bestelling_kg": 41.714605467322265
+      "genoeg_met_bestelling": 0.7670454545454546,
+      "gem_bestelling_kg": 44.301977770967625
     },
     "bak 02 Lotuswortel": {
+      "dagen_druk": 57,
+      "MAE_model_druk_kg": 15.580208998413484,
+      "genoeg_op_drukke_dagen": 0.7368421052631579,
       "dagen": 166,
-      "MAE_model_kg": 12.091928084441825,
+      "MAE_model_kg": 11.887935398692862,
       "MAE_vorige_week_kg": 16.27915431726908,
       "MAE_gem7_kg": 14.939144391853127,
       "gem_verkoop_kg": 35.01365662650602,
-      "genoeg_met_bestelling": 0.6987951807228916,
-      "gem_bestelling_kg": 43.63104881899948
+      "genoeg_met_bestelling": 0.7409638554216867,
+      "gem_bestelling_kg": 45.82393182296929
     },
     "bak 03 Aubergine": {
+      "dagen_druk": 37,
+      "MAE_model_druk_kg": 4.925185256164631,
+      "genoeg_op_drukke_dagen": 0.918918918918919,
       "dagen": 113,
-      "MAE_model_kg": 4.6055241652363765,
+      "MAE_model_kg": 4.580330732606119,
       "MAE_vorige_week_kg": 5.740870501474926,
       "MAE_gem7_kg": 5.226394310998735,
       "gem_verkoop_kg": 8.738362831858407,
-      "genoeg_met_bestelling": 0.7699115044247787,
-      "gem_bestelling_kg": 13.067179362392334
+      "genoeg_met_bestelling": 0.7876106194690266,
+      "gem_bestelling_kg": 13.709645630053862
     },
     "bak 04 Groene paprika": {
+      "dagen_druk": 58,
+      "MAE_model_druk_kg": 11.865701562929432,
+      "genoeg_op_drukke_dagen": 0.8620689655172413,
       "dagen": 175,
-      "MAE_model_kg": 11.20970413151408,
+      "MAE_model_kg": 11.410634916331212,
       "MAE_vorige_week_kg": 17.890296190476192,
       "MAE_gem7_kg": 14.883178421768706,
       "gem_verkoop_kg": 34.09283428571428,
-      "genoeg_met_bestelling": 0.7142857142857143,
-      "gem_bestelling_kg": 42.6888057965291
+      "genoeg_met_bestelling": 0.7657142857142857,
+      "gem_bestelling_kg": 45.00012736399712
     }
   },
   "test (jan-jun 2023)": {
     "alle_producten": {
+      "dagen_druk": 1618,
+      "MAE_model_druk_kg": 5.484681916757013,
+      "genoeg_op_drukke_dagen": 0.8714462299134734,
       "dagen": 4474,
-      "MAE_model_kg": 4.652882416192697,
+      "MAE_model_kg": 4.4326994311651715,
       "MAE_vorige_week_kg": 6.553895589330949,
       "MAE_gem7_kg": 5.487180592098261,
       "gem_verkoop_kg": 14.679173446580242,
-      "genoeg_met_bestelling": 0.7814036656236031,
-      "gem_bestelling_kg": 19.977033341715604
+      "genoeg_met_bestelling": 0.8223066607063031,
+      "gem_bestelling_kg": 21.32980489267191
     },
     "bak 01 Broccoli": {
+      "dagen_druk": 62,
+      "MAE_model_druk_kg": 5.109626096326396,
+      "genoeg_op_drukke_dagen": 0.9516129032258065,
       "dagen": 175,
-      "MAE_model_kg": 4.903712210896144,
+      "MAE_model_kg": 4.455140814274303,
       "MAE_vorige_week_kg": 7.811379904761904,
       "MAE_gem7_kg": 6.4203824897959185,
       "gem_verkoop_kg": 19.243142857142857,
-      "genoeg_met_bestelling": 0.8228571428571428,
-      "gem_bestelling_kg": 26.4060760986882
+      "genoeg_met_bestelling": 0.8914285714285715,
+      "gem_bestelling_kg": 28.180454040850027
     },
     "bak 02 Lotuswortel": {
+      "dagen_druk": 64,
+      "MAE_model_druk_kg": 5.925377744198255,
+      "genoeg_op_drukke_dagen": 0.875,
       "dagen": 175,
-      "MAE_model_kg": 4.809245305795196,
+      "MAE_model_kg": 4.485932581197867,
       "MAE_vorige_week_kg": 6.695545523809524,
       "MAE_gem7_kg": 5.9310472925170075,
       "gem_verkoop_kg": 14.694680000000002,
-      "genoeg_met_bestelling": 0.8114285714285714,
-      "gem_bestelling_kg": 20.303910932182102
+      "genoeg_met_bestelling": 0.8571428571428571,
+      "gem_bestelling_kg": 21.675500122037832
     },
     "bak 03 Aubergine": {
+      "dagen_druk": 64,
+      "MAE_model_druk_kg": 5.0797397995226135,
+      "genoeg_op_drukke_dagen": 0.90625,
       "dagen": 180,
-      "MAE_model_kg": 4.429010116253147,
+      "MAE_model_kg": 3.820472692709767,
       "MAE_vorige_week_kg": 6.339115740740741,
       "MAE_gem7_kg": 5.651583333333333,
       "gem_verkoop_kg": 15.688005555555556,
-      "genoeg_met_bestelling": 0.7444444444444445,
-      "gem_bestelling_kg": 20.3002931474185
+      "genoeg_met_bestelling": 0.8388888888888889,
+      "gem_bestelling_kg": 22.054767498329262
     },
     "bak 04 Groene paprika": {
+      "dagen_druk": 64,
+      "MAE_model_druk_kg": 8.166196939454894,
+      "genoeg_op_drukke_dagen": 0.875,
       "dagen": 180,
-      "MAE_model_kg": 6.7450811119391245,
+      "MAE_model_kg": 6.262680199920337,
       "MAE_vorige_week_kg": 10.874609259259259,
       "MAE_gem7_kg": 8.979095105820107,
       "gem_verkoop_kg": 25.648694444444445,
-      "genoeg_met_bestelling": 0.8222222222222222,
-      "gem_bestelling_kg": 33.04919377741335
+      "genoeg_met_bestelling": 0.8833333333333333,
+      "gem_bestelling_kg": 34.663125438248805
     }
   }
 }

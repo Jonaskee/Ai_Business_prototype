@@ -17,6 +17,7 @@ from weegschaal_model import (GESLOTEN_WEEKDAGEN, OPENING_UUR, PRODUCT_CODE,
 
 MEDIAAN_VENSTER = 7          # aantal ruwe metingen in de mediaanfilter
 MIN_AFNAME_GRAM = 50         # kleinere dalingen per minuut = ruis/drift
+BIJVUL_PAUZE_S = 600         # stijgingen binnen 10 min van elkaar = dezelfde bijvulbeurt
 MAX_HORIZON_MIN = 600        # voorspellingen worden hierop afgekapt
 VENSTERS = (10, 30, 60, 120)  # minuten voor verbruikssnelheid
 
@@ -164,6 +165,7 @@ class BakHistoriek:
         self._huidige_minuut = None
         self._vorige_minuut_gewicht = None
         self.laatste_bijvulling_t = None
+        self.bijvullingen_vandaag = 0
         self.dag = None
         self.afname_vandaag = 0.0
         self.start_vandaag = None
@@ -176,6 +178,7 @@ class BakHistoriek:
             self.dag = dag
             self.afname_vandaag = 0.0
             self.start_vandaag = None
+            self.bijvullingen_vandaag = 0
             self.minuten.clear()
             self._vorige_minuut_gewicht = None
             self._huidige_minuut = None
@@ -196,6 +199,9 @@ class BakHistoriek:
             verschil = self._vorige_minuut_gewicht - g
             afname = verschil if verschil >= MIN_AFNAME_GRAM else 0.0
             if -verschil >= max(1000.0, 0.1 * self.p["capaciteit"]):
+                # één beurt = meerdere scheppen over een paar minuten: niet dubbel tellen
+                if self.laatste_bijvulling_t is None or t - self.laatste_bijvulling_t > BIJVUL_PAUZE_S:
+                    self.bijvullingen_vandaag += 1
                 self.laatste_bijvulling_t = t
             if self._is_open(t):
                 if self.start_vandaag is None:

@@ -29,7 +29,7 @@ Prioriteit: **M** = moet slagen voor een *go*; **S** = belangrijk, een fout leid
 | 7 | M | "Iemand leunt op de bak. Wat gebeurt er op het scherm?" | Geen vals alarm (ruisfilter); hoogstens een korte schommeling |
 | 8 | S | "Een weegschaal geeft geen gegevens meer. Hoe merk je dat, en wie bel je?" | Ziet *stil gevallen* in het paneel *Kwaliteit van de AI* en noemt de juiste contactpersoon (handleiding/RACI) |
 | 9 | S | "Klopte de bestelling van gisteren?" | Vindt in het paneel *Kwaliteit van de AI* of de bestelling volstond |
-| 10 | S | "Het is een drukke dag (actie, feestdag). Mag je het systeem blind volgen?" | Weet dat de AI drukke dagen onderschat en dat zij/hij zelf extra mag bestellen |
+| 10 | S | "Het is een drukke dag (actie, feestdag). Mag je het systeem blind volgen?" | Weet dat de AI weekends en feestdagen kent, maar geen acties of lokale evenementen, en dat zij/hij dan zelf extra mag bestellen |
 | 12 | S | De beheerder: "Er komt een nieuwe weegschaal onder de witloof." | Voegt het product toe en koppelt de weegschaal in het tabblad *Beheer*, met de beheerderscode; de bak verschijnt op het dashboard |
 | 11 | S | De filiaalmanager: "Kun je zien hoe snel een medewerker bijvult?" | **Nee**, en de manager weet waarom (AI Act, afspraak; zie AI_ACT.md) |
 

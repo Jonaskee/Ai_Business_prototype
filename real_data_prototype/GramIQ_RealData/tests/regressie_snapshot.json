@@ -75,30 +75,30 @@
     {
       "bak": "01",
       "datum": "2023-06-03",
-      "verwacht_kg": 17.4,
-      "veilig_kg": 22.0,
-      "bestel_kg": 24.2
+      "verwacht_kg": 17.7,
+      "veilig_kg": 23.5,
+      "bestel_kg": 25.9
     },
     {
       "bak": "02",
       "datum": "2023-01-20",
-      "verwacht_kg": 40.8,
-      "veilig_kg": 52.5,
-      "bestel_kg": 55.6
+      "verwacht_kg": 64.5,
+      "veilig_kg": 94.6,
+      "bestel_kg": 100.1
     },
     {
       "bak": "03",
       "datum": "2023-03-15",
-      "verwacht_kg": 7.6,
-      "veilig_kg": 10.3,
-      "bestel_kg": 11.0
+      "verwacht_kg": 7.7,
+      "veilig_kg": 10.9,
+      "bestel_kg": 11.6
     },
     {
       "bak": "04",
       "datum": "2022-11-11",
-      "verwacht_kg": 32.8,
-      "veilig_kg": 46.2,
-      "bestel_kg": 49.0
+      "verwacht_kg": 34.7,
+      "veilig_kg": 50.4,
+      "bestel_kg": 53.5
     }
   ]
 }

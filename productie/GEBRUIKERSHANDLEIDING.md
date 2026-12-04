@@ -74,8 +74,9 @@ Het verandert niets in de winkel.
 | Voorspellen wanneer een bak leeg raakt, op basis van hoe druk het vandaag is | Weten dat er morgen een feestdag, een actie of mooi weer is |
 | Een bestelvoorstel maken uit de verkoop van de vorige weken | Weten dat de levering te laat is of dat een product uitverkocht is bij de groothandel |
 
-**Drukke dagen:** GramIQ onderschat dagen die veel drukker zijn dan normaal (feestdagen, acties).
-Op zo'n dag mag en moet je zelf extra bestellen. Het paneel *Kwaliteit van de AI* waarschuwt ook als
+**Drukke dagen:** in het weekend en vlak voor een feestdag bestelt GramIQ met een extra marge
+(label *Drukke dag* in het bestelvoorstel). Acties, markten of mooi weer kent het niet: dan mag en moet
+je zelf extra bestellen. Kijk elke ochtend naar de kolom *Volstond gisteren?*. Het paneel *Kwaliteit van de AI* waarschuwt ook als
 het merkt dat het veel drukker is dan normaal.
 
 **Iemand leunt op de bak of zet er een krat op?** Geen probleem: GramIQ filtert korte pieken weg.

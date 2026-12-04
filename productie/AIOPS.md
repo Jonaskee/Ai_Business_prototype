@@ -15,7 +15,7 @@ weekrapport: `python ops/onderhoud.py rapport`.
 | **Fout "wanneer is de bak leeg?"** | Elke voorspelling bij een bak onder 25% wordt bewaard. Raakt de bak echt leeg (< 3%), dan wordt voor elke bewaarde voorspelling de fout berekend, in **open minuten** (de nacht telt niet), voor het model én voor de simpele regel *gewicht ÷ verbruik* | AI 50 min, simpele regel 81 min |
 | **Dekking van de marge** | Viel het echte moment binnen de getoonde marge? | 84% |
 | **"Zeker gemist"** | Het personeel vulde bij terwijl er nog voorraad lag, maar de bovengrens van de marge was al voorbij: de AI riep zeker te vroeg *leeg*. Nodig omdat bakken meestal bijgevuld worden vóór ze echt leeg zijn (uitkomst onbekend = *gecensureerd*) | zo laag mogelijk |
-| **Bestelling volstond?** | Na elke dag: was de veilige hoeveelheid ≥ de echte verkoop? Plus de fout in kg | 78% van de dagen, 4,7 kg |
+| **Bestelling volstond?** | Na elke dag: was de veilige hoeveelheid ≥ de echte verkoop? Plus de fout in kg | 82% van de dagen (87% op drukke dagen), 4,4 kg |
 | **Datakwaliteit** | Aantal aanvaarde en geweigerde berichten per reden; weegschalen die > 2 min niets sturen | ≥ 95% aanvaard |
 | **Menselijk toezicht** | Hoe vaak passen de medewerkers het bestelvoorstel aan (> 0,5 kg én > 10%), met welke reden? Enkel totalen, nooit per persoon | zo laag mogelijk; de redenen tonen wat het model mist (bv. feestdagen) |
 | **Drift** | Hoe vaak het model buiten zijn comfortzone werkt: dag ≥ 2× drukker dan normaal (de bekende zwakte: feestdagen), voorspelling afgekapt op de horizon | |
@@ -67,6 +67,10 @@ Een replay door de echte backend (`tests/replay.py`) van twee weken uit de testp
 
 Dat is precies de zwakte uit het verbetervoorstel (slide 4: 168 kg verwacht, 420 kg verkocht op 20 januari).
 Zonder AI-Ops zou de winkel dat pas merken aan lege bakken. Met AI-Ops komt de melding de dag zelf.
+
+**Na de fase 2-verbetering** (feestdagen als kenmerk, 90%-kwantiel op drukke dagen) volstond de
+bestelling in dezelfde weken op **93%** (juni) en **86%** (Chinees Nieuwjaar) van de productdagen.
+Lotuswortel op 20 januari: veilige hoeveelheid 94,6 kg tegenover 101 kg verkocht (was 52,5 kg).
 
 **Wat de replay ook liet zien:** omdat het personeel meestal bijvult vóór een bak echt leeg is, zijn er
 in een gewone week weinig echte leeg-momenten (2 in 7 dagen), te weinig om het leeg-model te beoordelen.
