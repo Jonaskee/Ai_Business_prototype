@@ -139,7 +139,7 @@ Wat er gebeurt met één bericht van weegschaal 01:
 6. **Ruisfilter**: de mediaan van de laatste 7 metingen. Korte pieken (een hand in de bak, iemand die leunt)
    verdwijnen zo.
 7. **Per minuut**: de daling per minuut wordt het verbruik (dalingen onder 50 g gelden als ruis). Een stijging
-   van minstens 1 kg of 10% van de capaciteit is een **bijvulling**.
+   van minstens 1 kg én minstens 10% van de capaciteit (het grootste van de twee) is een **bijvulling**.
 8. **Features en voorspelling**: eenmaal per minuut berekent de backend 20 kenmerken en laat AI 1 voorspellen
    binnen hoeveel open minuten de bak leeg is, met een marge.
 9. **Status**: op basis van % vol en de voorspelling (zie [5.4](#54-dashboard)).
@@ -431,8 +431,8 @@ verkopen tot en met gisteren en de inkoopprijs van vandaag. Meer gebruikt het mo
 - **Kost** = bestelvoorstel × inkoopprijs van vandaag.
 - Bestand: `ai/bestelmodel.py` → `ai/model_bestelling.joblib`, `.json` en `ai/bestel_rapport.json`.
 
-**Voorbeeld (broccoli, 1 juni 2023)**: verwacht 11,5 kg, veilig 16,3 kg, verlies 9,3%
-→ bestellen 16,3 ÷ (1 − 0,093) = **18,0 kg**.
+**Voorbeeld (broccoli, 1 juni 2023)**: verwacht 11,5 kg, veilig 15,9 kg, verlies 9,3%
+→ bestellen 15,9 ÷ (1 − 0,093) = **17,5 kg**.
 
 **Waarom 80%?** Het is een afweging tussen een lege bak (te weinig besteld) en weggooien (te veel besteld).
 De waarde is aan te passen via `KWANTIEL` in `ai/bestelmodel.py`.
@@ -455,10 +455,10 @@ Testperiode januari – juni 2023 (nooit gezien tijdens het trainen):
 | | Gem. fout AI | Zelfde dag vorige week | Gem. laatste 7 dagen | Bestelling volstond |
 |---|---|---|---|---|
 | **Alle 57 producten** | **4,7 kg** | 6,6 kg | 5,5 kg | 78% van de dagen |
-| Broccoli | 5,0 kg | 7,8 kg | 6,4 kg | 83% |
+| Broccoli | 4,9 kg | 7,8 kg | 6,4 kg | 82% |
 | Lotuswortel | 4,8 kg | 6,7 kg | 5,9 kg | 81% |
-| Aubergine | 4,5 kg | 6,3 kg | 5,7 kg | 76% |
-| Groene paprika | 6,7 kg | 10,9 kg | 9,0 kg | 84% |
+| Aubergine | 4,4 kg | 6,3 kg | 5,7 kg | 74% |
+| Groene paprika | 6,7 kg | 10,9 kg | 9,0 kg | 82% |
 
 De AI is voor elk van de vier producten beter dan beide eenvoudige regels.
 
@@ -553,13 +553,13 @@ cd .. && python -m pytest           # regressie- en kwaliteitstests
 | Functioneel en security | `tests/test_validatie.py`, `test_beveiliging.py`, `test_login.py`, `test_mqtt_broker.py` | Invoercontrole, login, rate limit, headers, rechten op de broker |
 | Menselijk toezicht en beheer | `tests/test_toezicht_beheer.py` | Bestelling bevestigen, redenen, beheerderscode, logboek |
 | Regressie | `tests/test_regressie.py` + `regressie_snapshot.json` | De AI-uitvoer verandert niet onbedoeld, en het model blijft beter dan de simpele regel |
-| AI-Ops en onderhoud | `tests/test_aiops.py`, `test_onderhoud.py` | Evaluatie van voorspellingen, alarmen, back-up en herstel |
+| AI-Ops en onderhoud | `tests/test_aiops.py`, `test_onderhoud.py` | Evaluatie van voorspellingen, alarmen, back-up en bewaartermijn (herstel wordt nog niet automatisch getest) |
 | Performantie | `tests/test_performance.py`, `belastingstest.py` | Verwerkingssnelheid en belasting met veel weegschalen |
 
 ```bash
 cd real_data_prototype/GramIQ_RealData
-python -m pytest                    # alle tests
-python -m pytest -m performance     # performantietests
+python -m pytest                    # alle tests behalve de performantietests (170)
+python -m pytest -m performance     # performantietests (9)
 ```
 
 Bij elke push draait GitHub Actions (`.github/workflows/tests.yml`) de tests, de performantietests, een
@@ -618,7 +618,7 @@ Ai_Business_prototype/
 ├── start.py · start.bat · start.sh     Alles installeren en opstarten
 ├── requirements.txt                    Pakketten voor de demo (zonder scikit-learn)
 ├── README.md                           Startpunt: proberen, opstarten, testen
-├── documentatie/                       Dit document
+├── documentatie/                       Dit document + ontwikkelaarsdocumentatie per onderdeel
 ├── productie/                          Dossier POC → MVP (test, infra, SLA, AVG, AI Act, …)
 ├── docs/                               3D-demo en spel (GitHub Pages)
 ├── presentatie/                        Video's, demoscript en materiaal practicum 1
@@ -656,6 +656,7 @@ Ai_Business_prototype/
 |---|---|---|
 | [README.md](../README.md) | Iedereen | Proberen, opstarten, wat je kan testen, problemen |
 | **Dit document** | Iedereen | Volledig overzicht van het project |
+| [Ontwikkelaarsdocumentatie](README.md) | Ontwikkelaars, IT | Naslag per onderdeel van de code: architectuur, backend, API, database, AI-modellen, dashboard, 3D-demo, opstarten, deploy en onderhoud, tests en CI |
 | [GramIQ_RealData/README.md](../real_data_prototype/GramIQ_RealData/README.md) | Ontwikkelaars | Dataset, opstarten per onderdeel, AI en API in detail |
 | [UITLEG_DASHBOARD.md](../real_data_prototype/GramIQ_RealData/UITLEG_DASHBOARD.md) | Presentatie, demo | Wat elk onderdeel van het dashboard betekent |
 | [docs/README.md](../docs/README.md) | Iedereen | De 3D-demo en het spel |
